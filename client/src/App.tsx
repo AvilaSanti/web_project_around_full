@@ -5,11 +5,13 @@ import { useEffect, useState } from 'react';
 import type { UserData, CardData, PopupConfig } from './types/types.ts';
 import api from './utils/api.ts';
 import CurrentUserContext from './contexts/CurrentUserContext';
+import { Routes, Route, Navigate } from 'react-router-dom';
 
 function App() {
    const [currentUser, setCurrentUser] = useState<UserData | null>(null);
    const [cards, setCards] = useState<CardData[]>([]);
    const [popup, setPopup] = useState<PopupConfig | null>(null);
+   const [loggedIn, setLoggedIn] = useState(false);
    
      useEffect(() => {
      (async () => {
@@ -86,20 +88,23 @@ const handleAddPlaceSubmit = async (name: string, link: string) => {
   
   return (
   <CurrentUserContext.Provider value={{ currentUser, handleUpdateUser, handleUpdateAvatar, handleAddPlaceSubmit}}>
-   <div className="page__content">
-     <Header />
-     <Main 
-     cards={cards}
-     handleOpenPopup={handleOpenPopup}
-     handleClosePopup={handleClosePopup}
-     popup={popup}
-     handleCardLike={handleCardLike}
-     handleCardDelete={handleCardDelete}
-     />
-     <Footer />
-   </div>
-  </CurrentUserContext.Provider>
-    
+    <Routes>
+      <Route path='/' element={ loggedIn ? ( <div className="page__content">
+         <Header />
+         <Main 
+         cards={cards}
+         handleOpenPopup={handleOpenPopup}
+         handleClosePopup={handleClosePopup}
+         popup={popup}
+         handleCardLike={handleCardLike}
+         handleCardDelete={handleCardDelete}
+         />
+         <Footer />
+       </div>) : ( <Navigate to="/signin" replace/>)}/>
+      <Route path='/signup' element={ loggedIn ? <Navigate to="/" replace/> : <div>Signup</div>}/>
+      <Route path='/signin' element={ loggedIn ?  <Navigate to="/" replace/> : <div>Signin</div> }/>
+    </Routes>
+  </CurrentUserContext.Provider>  
   )
 };
 
