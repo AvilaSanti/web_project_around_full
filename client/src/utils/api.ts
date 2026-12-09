@@ -77,9 +77,8 @@ export class Api {
 }
 
 const api = new Api({
-  baseUrl: "https://around-api.es.tripleten-services.com/v1",
+  baseUrl: "http://localhost:3001",
   headers: {
-    authorization: "1eaf9652-2932-44d8-a79c-ecfad86225ae",
     "Content-Type": "application/json"
   }
 });

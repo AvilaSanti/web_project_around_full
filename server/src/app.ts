@@ -1,9 +1,11 @@
 import express from "express";
 import mongoose from "mongoose";
+import cors from "cors";
 import indexRouter from "./routes/index.js";
 import { errorHandler } from "./middleware/error-handler.js";
 
 const app = express();
+app.use(cors({ origin: "http://localhost:3000" }));
 const PORT = 3001;
 
 mongoose.connect("mongodb://127.0.0.1:27017/aroundb")
