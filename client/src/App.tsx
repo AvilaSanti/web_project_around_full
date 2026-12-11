@@ -6,6 +6,9 @@ import type { UserData, CardData, PopupConfig } from './types/types.ts';
 import api from './utils/api.ts';
 import CurrentUserContext from './contexts/CurrentUserContext';
 import { Routes, Route, Navigate } from 'react-router-dom';
+import ProtectedRoute from './components/ProtectedRoute/ProtectedRoute.tsx';
+import Login from './components/Login/Login.tsx';
+import Register from './components/Register/Register.tsx';
 
 function App() {
    const [currentUser, setCurrentUser] = useState<UserData | null>(null);
@@ -35,6 +38,14 @@ function App() {
   function handleClosePopup(): void {
    setPopup(null);
   }
+
+  function handleLogin(email: string, password: string): void {
+  console.log(email, password);
+}
+
+  function handleRegister(email: string, password: string): void {
+  console.log(email, password)
+ }
 
   const handleCardLike = async (card: CardData) => {
    const isLiked = card.isLiked;
@@ -89,7 +100,7 @@ const handleAddPlaceSubmit = async (name: string, link: string) => {
   return (
   <CurrentUserContext.Provider value={{ currentUser, handleUpdateUser, handleUpdateAvatar, handleAddPlaceSubmit}}>
     <Routes>
-      <Route path='/' element={ loggedIn ? ( <div className="page__content">
+      <Route path='/' element={ <ProtectedRoute loggedIn={loggedIn}> <div className="page__content">
          <Header />
          <Main 
          cards={cards}
@@ -100,9 +111,9 @@ const handleAddPlaceSubmit = async (name: string, link: string) => {
          handleCardDelete={handleCardDelete}
          />
          <Footer />
-       </div>) : ( <Navigate to="/signin" replace/>)}/>
-      <Route path='/signup' element={ loggedIn ? <Navigate to="/" replace/> : <div>Signup</div>}/>
-      <Route path='/signin' element={ loggedIn ?  <Navigate to="/" replace/> : <div>Signin</div> }/>
+       </div> </ProtectedRoute>}/>
+      <Route path='/signup' element={ loggedIn ? <Navigate to="/" replace/> : <Register onRegister={handleRegister} /> }/>
+      <Route path='/signin' element={ loggedIn ?  <Navigate to="/" replace/> : <Login onLogin={handleLogin} /> }/>
     </Routes>
   </CurrentUserContext.Provider>  
   )
