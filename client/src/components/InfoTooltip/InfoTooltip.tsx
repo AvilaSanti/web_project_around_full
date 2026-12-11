@@ -1,6 +1,6 @@
 import Popup from '../Main/Popup/Popup';
-import successIcon  from '../images/success-icon.svg'
-import errorIcon from '../images/error-icon.svg'
+import successIcon  from '../../images/success-icon.svg';
+import errorIcon from '../../images/error-icon.svg';
 
 interface InfoTooltipProps {
   isOpen: boolean;
@@ -11,8 +11,8 @@ interface InfoTooltipProps {
 export default function InfoTooltip({isOpen, isSuccess, onClose}: InfoTooltipProps) {
     return ( 
     <Popup isOpen={isOpen} onClose={onClose}>
-      <img src={isSuccess ? successIcon : errorIcon} alt="status" />
-      <p>{isSuccess ? '¡Correcto! Ya estás registrado.' : 'Uy, algo salió mal. Por favor, inténtalo de nuevo.'}</p>
+      <img className="infotooltip__icon" src={isSuccess ? successIcon : errorIcon} alt="status" />
+      <p className='infotooltip__text'>{isSuccess ? '¡Correcto! Ya estás registrado.' : 'Uy, algo salió mal. Por favor, inténtalo de nuevo.'}</p>
     </Popup>
     )
 };

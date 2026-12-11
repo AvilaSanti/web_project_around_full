@@ -6,9 +6,10 @@ import '../../blocks/header.css';
 interface HeaderProps{
   linkText?: string;
   linkRoute?: string;
+  onLogout?: () => void;
 };
 
-function Header({linkText, linkRoute}: HeaderProps) {
+function Header({linkText, linkRoute, onLogout}: HeaderProps) {
   return (
     <header className={`header page__section ${linkText ? 'header_type_auth' : ``}`}>
         <img
@@ -17,6 +18,7 @@ function Header({linkText, linkRoute}: HeaderProps) {
           src={logo}
         />
         {linkText && linkRoute && (<p className='header__text'><Link className='header__link' to={linkRoute}>{linkText}</Link></p>)}
+        {onLogout && (<p><button onClick={onLogout}>Cerrar sesión</button></p>)}
       </header>
   );
 };

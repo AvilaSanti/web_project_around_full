@@ -5,29 +5,48 @@ import { useEffect, useState } from 'react';
 import type { UserData, CardData, PopupConfig } from './types/types.ts';
 import api from './utils/api.ts';
 import CurrentUserContext from './contexts/CurrentUserContext';
-import { Routes, Route, Navigate } from 'react-router-dom';
+import { Routes, Route, Navigate, useNavigate } from 'react-router-dom';
 import ProtectedRoute from './components/ProtectedRoute/ProtectedRoute.tsx';
 import Login from './components/Login/Login.tsx';
 import Register from './components/Register/Register.tsx';
+import InfoTooltip from './components/InfoTooltip/InfoTooltip.tsx';
+import { login, register, getCurrentUser } from './utils/auth.ts';
 
 function App() {
    const [currentUser, setCurrentUser] = useState<UserData | null>(null);
    const [cards, setCards] = useState<CardData[]>([]);
    const [popup, setPopup] = useState<PopupConfig | null>(null);
    const [loggedIn, setLoggedIn] = useState(false);
+   const [submitError, setSubmitError] = useState<string | null>(null);
+   const [isInfoTooltipOpen, setIsInfoTooltipOpen] = useState(false);
+   const [isSuccess, setIsSuccess] = useState(false);
+   const [isCheckingAuth, setIsCheckingAuth] = useState(true);
+   const navigate = useNavigate();
    
      useEffect(() => {
      (async () => {
+       const token = localStorage.getItem("jwt");
+       if(token) {
+        api.setToken(token)
        try {
-         const [userData, initialCards] = await Promise.all([
-          api.getUserInfo(),
-          api.getInitialCards()
+         const [, initialCards, userProfile] = await Promise.all([
+          getCurrentUser(token),
+          api.getInitialCards(),
+          api.getUserInfo()
+          
         ]);
-         setCurrentUser(userData);
+         setCurrentUser(userProfile);
+         setLoggedIn(true)
          setCards(initialCards);
        } catch (error) {
+         localStorage.removeItem("jwt")
          console.error(error);
+       } finally {
+        setIsCheckingAuth(false)
        }
+      } else {
+        setIsCheckingAuth(false);
+      }
     })();
   }, []);
 
@@ -39,13 +58,45 @@ function App() {
    setPopup(null);
   }
 
-  function handleLogin(email: string, password: string): void {
-  console.log(email, password);
-}
+  function handleCloseTooltip(): void {
+    setIsInfoTooltipOpen(false);
+  }
 
-  function handleRegister(email: string, password: string): void {
-  console.log(email, password)
+  const handleLogin = async (email: string, password: string) => {
+    try{ 
+      const token = await login(email, password);
+      localStorage.setItem("jwt", token);
+      setLoggedIn(true);
+      setCurrentUser(await api.getUserInfo());
+      setIsInfoTooltipOpen(true);
+      setIsSuccess(true);
+      navigate("/");
+    } catch (err) {
+      setSubmitError("Uy, algo salió mal. Por favor, inténtalo de nuevo.");
+      setIsInfoTooltipOpen(true);
+      setIsSuccess(false);
+    }
+};
+
+  const  handleRegister = async (email: string, password: string) => {
+    try{
+    await register(email, password);
+    setIsInfoTooltipOpen(true);
+    setIsSuccess(true);
+    navigate("/signin");
+ } catch (err) {
+   setSubmitError("Uy, algo salió mal. Por favor, inténtalo de nuevo.");
+   setIsInfoTooltipOpen(true);
+   setIsSuccess(false);
  }
+};
+
+function handleLogout() {
+ localStorage.removeItem("jwt");
+ setLoggedIn(false);
+ setCurrentUser(null);
+ navigate("/signin");
+};
 
   const handleCardLike = async (card: CardData) => {
    const isLiked = card.isLiked;
@@ -96,12 +147,17 @@ const handleAddPlaceSubmit = async (name: string, link: string) => {
     console.error(error);
   }
 }
+
+if(isCheckingAuth) {
+  return <p>Cargando...</p>;
+}
   
   return (
   <CurrentUserContext.Provider value={{ currentUser, handleUpdateUser, handleUpdateAvatar, handleAddPlaceSubmit}}>
+    <InfoTooltip isOpen={isInfoTooltipOpen} isSuccess={isSuccess} onClose={handleCloseTooltip}/>
     <Routes>
       <Route path='/' element={ <ProtectedRoute loggedIn={loggedIn}> <div className="page__content">
-         <Header />
+         <Header onLogout={handleLogout}/>
          <Main 
          cards={cards}
          handleOpenPopup={handleOpenPopup}
@@ -112,8 +168,8 @@ const handleAddPlaceSubmit = async (name: string, link: string) => {
          />
          <Footer />
        </div> </ProtectedRoute>}/>
-      <Route path='/signup' element={ loggedIn ? <Navigate to="/" replace/> : <Register onRegister={handleRegister} /> }/>
-      <Route path='/signin' element={ loggedIn ?  <Navigate to="/" replace/> : <Login onLogin={handleLogin} /> }/>
+      <Route path='/signup' element={ loggedIn ? <Navigate to="/" replace/> : <Register onRegister={handleRegister} submitError={submitError} /> }/>
+      <Route path='/signin' element={ loggedIn ?  <Navigate to="/" replace/> : <Login onLogin={handleLogin} submitError={submitError} /> }/>
     </Routes>
   </CurrentUserContext.Provider>  
   )

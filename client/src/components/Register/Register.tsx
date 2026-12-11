@@ -4,9 +4,10 @@ import Header from "../Header/Header";
 
 interface RegisterProps {
     onRegister: (email: string, password: string) => void;
+    submitError: string | null;
 };
 
-export default function Register({onRegister}: RegisterProps) {
+export default function Register({onRegister, submitError}: RegisterProps) {
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
 
@@ -36,6 +37,7 @@ export default function Register({onRegister}: RegisterProps) {
         />
         <button 
          type="submit" className="popup__button popup__button_type_register">Regístrate</button>
+         {submitError && <p className="form__error">{submitError}</p>}
      </form>
      <p className="register__text">¿Ya eres miembro?{" "}
         <Link to="/signin" className="register__link">Inicia sesión aquí</Link>

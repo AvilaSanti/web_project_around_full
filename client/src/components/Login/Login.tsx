@@ -4,9 +4,10 @@ import Header from "../Header/Header";
 
 interface LoginProps {
     onLogin: (email: string, password: string) => void;
+    submitError: string | null;
 };
 
-export default function Login({onLogin}: LoginProps) {
+export default function Login({onLogin, submitError}: LoginProps) {
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
 
@@ -35,6 +36,7 @@ export default function Login({onLogin}: LoginProps) {
         />
         <button 
          type="submit" className="popup__button popup__button_type_login">Inicia sesión</button>
+         {submitError && <p className="form__error">{submitError}</p>}
      </form>
      <p className="login__text">¿Aún no eres miembro?{" "}
         <Link to="/signup" className="login__link">Regístrate aquí</Link>

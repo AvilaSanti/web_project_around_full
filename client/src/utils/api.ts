@@ -9,6 +9,10 @@ export class Api {
     this._headers = options.headers;
   }
 
+  setToken(token: string): void {
+    this._headers = {...this._headers, Authorization: `Bearer ${token}`}
+  };
+
   private _checkResponse<T>(res: Response): Promise<T> {
     if (res.ok) {
       return res.json() as Promise<T>;
