@@ -19,7 +19,7 @@ function Header({linkText, linkRoute, onLogout, userEmail}: HeaderProps) {
           src={logo}
         />
         <div className='header__user'>
-        {linkText && linkRoute && (<p className='header__text'><Link className='header__link' to={linkRoute}>{linkText}</Link></p>)}
+        {linkText && linkRoute && (<p><Link className='header__link' to={linkRoute}>{linkText}</Link></p>)}
         {userEmail && <p className='header__link'>{userEmail}</p>}
         {onLogout && (<p><button className='header__logout-button' onClick={onLogout}>Cerrar sesión</button></p>)}
         </div>
