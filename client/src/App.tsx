@@ -29,13 +29,12 @@ function App() {
        if(token) {
         api.setToken(token)
        try {
-         const [, initialCards, userProfile] = await Promise.all([
+         const [authData, initialCards, userProfile] = await Promise.all([
           getCurrentUser(token),
           api.getInitialCards(),
           api.getUserInfo()
-          
         ]);
-         setCurrentUser(userProfile);
+         setCurrentUser({...userProfile, email: authData.email});
          setLoggedIn(true)
          setCards(initialCards);
        } catch (error) {
@@ -66,10 +65,11 @@ function App() {
     try{ 
       const token = await login(email, password);
       localStorage.setItem("jwt", token);
+      const userInfo = await api.getUserInfo();
+      const initialCards = await api.getInitialCards()
       setLoggedIn(true);
-      setCurrentUser(await api.getUserInfo());
-      setIsInfoTooltipOpen(true);
-      setIsSuccess(true);
+      setCurrentUser({...userInfo, email: email});
+      setCards(initialCards);
       navigate("/");
     } catch (err) {
       setSubmitError("Uy, algo salió mal. Por favor, inténtalo de nuevo.");
@@ -157,7 +157,7 @@ if(isCheckingAuth) {
     <InfoTooltip isOpen={isInfoTooltipOpen} isSuccess={isSuccess} onClose={handleCloseTooltip}/>
     <Routes>
       <Route path='/' element={ <ProtectedRoute loggedIn={loggedIn}> <div className="page__content">
-         <Header onLogout={handleLogout}/>
+         <Header userEmail={currentUser?.email} onLogout={handleLogout}/>
          <Main 
          cards={cards}
          handleOpenPopup={handleOpenPopup}

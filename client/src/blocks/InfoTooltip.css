@@ -1,6 +1,6 @@
 .infotooltip__icon {
   display: block;
-  margin: 60px auto 0;
+  margin: 0 auto;
   width: 120px;
   height: 120px;
 }
@@ -9,4 +9,16 @@
   margin: 0;
   margin-top: 32px;
   text-align: center;
+  font-family: Inter, sans-serif;
+  font-weight: 900;
+  font-size: 24px;
+  width: 358px;
+}
+
+@media (max-width: 480px) {
+  .infotooltip__text {
+    width: 208px;
+    margin-top: 40px;
+    font-size: 20px;
+  }
 }

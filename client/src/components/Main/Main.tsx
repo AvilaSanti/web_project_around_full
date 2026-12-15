@@ -78,6 +78,7 @@ export default function Main(props: MainProps): React.JSX.Element  {
           id={popup.id}
           title={popup.title}
           isOpen={popup !== null}
+          isImageOnly={popup.isImageOnly}
         >
           {popup.children}
         </Popup>

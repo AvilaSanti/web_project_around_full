@@ -2,6 +2,7 @@ export type PopupConfig = {
   title: string;
   children: React.ReactNode;
   id?: string;
+  isImageOnly?: boolean;
 };
 
 export interface ApiOptions {
@@ -14,6 +15,7 @@ export interface UserData {
   name: string;
   about: string;
   avatar: string;
+  email: string;
 }
 
 export interface CardData {

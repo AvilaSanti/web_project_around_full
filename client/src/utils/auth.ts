@@ -7,6 +7,13 @@ type RegisterResponse = {
     };
 };
 
+type GetUserResponse = {
+    data: {
+        email: string;
+        _id: string;
+    };
+};
+
 type LoginResponse = {
     token: string;
 }
@@ -34,7 +41,7 @@ async function authRequest<T>(path: string, options: RequestInit = {}): Promise<
 export async function getCurrentUser(
        token: string
 ) : Promise<UserData> {
-   const data =  await authRequest<UserData>("/users/me", {
+   const { data } =  await authRequest<GetUserResponse>("/users/me", {
         headers: { Authorization: `Bearer ${token}` },
     });
     return data;

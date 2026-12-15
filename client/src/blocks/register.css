@@ -46,6 +46,12 @@
   width: 358px;
 }
 
+.popup__button_type_register:hover {
+  background-color: #ffffff;
+  opacity: 0.85;
+  cursor: pointer;
+}
+
 .register__text {
   margin: 0;
   margin-top: 15px;
@@ -57,4 +63,39 @@
 .register__link {
   color: #ffffff;
   text-decoration: none;
+}
+
+.register__link:hover {
+  opacity: 0.6;
+  cursor: pointer;
+}
+
+@media (max-width: 480px) {
+  .popup__input.register__input,
+  .popup__button.popup__button_type_register {
+    width: 260px;
+  }
+
+  .popup__button_type_register {
+    margin-top: 143px;
+  }
+
+  .register__page {
+    padding-top: 28px;
+    padding-left: 30px;
+    padding-right: 30px;
+    padding-bottom: 42px;
+  }
+
+  .register__text {
+    margin-top: 20px;
+  }
+
+  .register__title {
+    margin-top: 40px;
+  }
+
+  .register__form {
+    margin-top: 40px;
+  }
 }

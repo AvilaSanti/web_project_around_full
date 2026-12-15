@@ -10,7 +10,7 @@ interface InfoTooltipProps {
 
 export default function InfoTooltip({isOpen, isSuccess, onClose}: InfoTooltipProps) {
     return ( 
-    <Popup isOpen={isOpen} onClose={onClose}>
+    <Popup id="infotooltip-popup" isOpen={isOpen} onClose={onClose}>
       <img className="infotooltip__icon" src={isSuccess ? successIcon : errorIcon} alt="status" />
       <p className='infotooltip__text'>{isSuccess ? '¡Correcto! Ya estás registrado.' : 'Uy, algo salió mal. Por favor, inténtalo de nuevo.'}</p>
     </Popup>

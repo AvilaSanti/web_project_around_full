@@ -6,10 +6,11 @@ type PopupProps = {
   isOpen: boolean;
   onClose: () => void;
   id?: string;
+  isImageOnly?: boolean;
 };
 
 export default function Popup(props: PopupProps): React.JSX.Element {
- const {title, children, isOpen, onClose, id} = props;
+ const {title, children, isOpen, onClose, id, isImageOnly} = props;
  
  useEffect(() => {
   function handleKeyDown(event: KeyboardEvent) {
@@ -33,7 +34,7 @@ export default function Popup(props: PopupProps): React.JSX.Element {
        }
        }}
      >
-     <div className={`popup__content ${!title ? 'popup__content_content_image' : ''}`}>
+     <div className={`popup__content ${isImageOnly ? 'popup__content_content_image' : ''}`}>
           <button
             aria-label='Close popup'
             className="popup__close"

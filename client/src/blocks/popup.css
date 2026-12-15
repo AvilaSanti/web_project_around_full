@@ -125,6 +125,7 @@
   display: none;
   color: red;
   font-size: 12px;
+  width: 358px;
 }
 
 .popup__input-error_active {
@@ -174,6 +175,10 @@
     line-height: 22px;
   }
 
+  .popup__input-error {
+    width: 260px;
+  }
+
   .popup__content_content_image {
     max-width: 75vw;
     padding: 0;
@@ -189,4 +194,23 @@
 #avatar-popup .popup__close {
   top: -40px;
   right: 0;
+}
+
+#infotooltip-popup .popup__content {
+  padding: 60px 36px;
+}
+
+@media (max-width: 480px) {
+  #infotooltip-popup .popup__content {
+    padding: 50px 36px 26px 36px;
+    min-height: 308px;
+  }
+
+  #infotooltip-popup .popup__close {
+    top: -51px;
+    width: 30px;
+    height: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+  }
 }

@@ -13,6 +13,7 @@ export default function Card(props: CardProps): React.JSX.Element {
     const { handleOpenPopup, handleCardLike, handleCardDelete } = props;
     const imageComponent: PopupConfig = {
       title: '',
+      isImageOnly: true,
       children: <ImagePopup card={props.card} />,     
     };
     const cardLikeButtonClassName = `card__like-button ${isLiked ? "card__like-button_is-active" : ""}`;
