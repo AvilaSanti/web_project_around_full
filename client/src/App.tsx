@@ -27,7 +27,6 @@ function App() {
      (async () => {
        const token = localStorage.getItem("jwt");
        if(token) {
-        api.setToken(token)
        try {
          const [authData, initialCards, userProfile] = await Promise.all([
           getCurrentUser(token),
