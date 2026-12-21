@@ -27,13 +27,13 @@ function App() {
      (async () => {
        const token = localStorage.getItem("jwt");
        if(token) {
+        api.setHeaders(token);
        try {
-         const [authData, initialCards, userProfile] = await Promise.all([
-          getCurrentUser(token),
+         const [initialCards, userProfile] = await Promise.all([
           api.getInitialCards(),
           api.getUserInfo()
         ]);
-         setCurrentUser({...userProfile, email: authData.email});
+         setCurrentUser({...userProfile});
          setLoggedIn(true)
          setCards(initialCards);
        } catch (error) {
@@ -64,10 +64,11 @@ function App() {
     try{ 
       const token = await login(email, password);
       localStorage.setItem("jwt", token);
+      api.setHeaders(token)
       const userInfo = await api.getUserInfo();
       const initialCards = await api.getInitialCards()
       setLoggedIn(true);
-      setCurrentUser({...userInfo, email: email});
+      setCurrentUser({...userInfo});
       setCards(initialCards);
       navigate("/");
     } catch (err) {

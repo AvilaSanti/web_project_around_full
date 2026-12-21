@@ -74,6 +74,10 @@ export class Api {
     });
     return this._checkResponse<UserData>(res);
   }
+
+  setHeaders(token: string){
+    this._headers = { ...this._headers, Authorization: `Bearer ${token}`};
+  }
 }
 
 const api = new Api({

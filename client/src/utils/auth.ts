@@ -1,17 +1,14 @@
-const AUTH_URL = "https://se-register-api.en.tripleten-services.com/v1";
+const AUTH_URL = "http://localhost:3001";
 
 type RegisterResponse = {
-    "data": {
-        email: string,
-        _id: string;
-    };
+ email: string,
+ _id: string;
 };
 
 type GetUserResponse = {
-    data: {
-        email: string;
-        _id: string;
-    };
+  email: string;
+ _id: string;
+    
 };
 
 type LoginResponse = {
@@ -41,7 +38,7 @@ async function authRequest<T>(path: string, options: RequestInit = {}): Promise<
 export async function getCurrentUser(
        token: string
 ) : Promise<UserData> {
-   const { data } =  await authRequest<GetUserResponse>("/users/me", {
+   const  data  =  await authRequest<GetUserResponse>("/users/me", {
         headers: { Authorization: `Bearer ${token}` },
     });
     return data;
@@ -62,7 +59,7 @@ export async function register(
     email: string,
     password: string,
 ): Promise<UserData> {
-    const { data } = await authRequest<RegisterResponse>("/signup", {
+    const data = await authRequest<RegisterResponse>("/signup", {
         method: "POST",
         body: JSON.stringify( { email, password}),
     });
