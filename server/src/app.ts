@@ -1,3 +1,7 @@
+import dotenv from 'dotenv';
+dotenv.config();
+
+
 import express from "express";
 import mongoose from "mongoose";
 import cors from "cors";
@@ -6,11 +10,13 @@ import { errorHandler } from "./middleware/error-handler.js";
 
 const app = express();
 app.use(cors({ origin: "http://localhost:3000" }));
-const PORT = 3001;
+const mongoUri = process.env.MONGO_URI!
+const PORT = process.env.PORT || 3001;
 
-mongoose.connect("mongodb://127.0.0.1:27017/aroundb")
-  .then(() => console.log("Conectado a MongoDB"))
-  .catch((err) => console.error("Error de conexión", err));
+mongoose
+ .connect(mongoUri)
+ .then(() => console.log("Conectado a MongoDB"))
+ .catch((err) => console.error("Error de conexión", err));
 
 app.use(express.json());
 app.use((req, res, next) => {
