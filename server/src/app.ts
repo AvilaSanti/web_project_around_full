@@ -7,6 +7,7 @@ import mongoose from "mongoose";
 import cors from "cors";
 import indexRouter from "./routes/index.js";
 import { errorHandler } from "./middleware/error-handler.js";
+import { auth } from './middleware/auth.js';
 import { createUser, login } from "./controllers/users.js"
 
 const app = express();
@@ -22,14 +23,7 @@ mongoose
 app.use(express.json());
 app.post("/signup", createUser);
 app.post("/signin", login);
-app.use((req, res, next) => {
-  req.user = {
-    _id: "6b08476e22472e9d50ae3817",
-  };
-
-  next();
-});
-app.use(indexRouter);
+app.use(auth, indexRouter);
 app.use((req, res) => {
   res.status(404).json({ "message": "Recurso solicitado no encontrado" });
 });

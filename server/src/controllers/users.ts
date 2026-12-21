@@ -35,7 +35,7 @@ export const login = async(req: Request, res: Response) => {
    throw Object.assign(new Error('No se encontró ningún correo o contraseña'), { statusCode: 400 });
  };
 
- const user = await User.findOne({ email });
+ const user = await User.findOne({ email }).select('+password');
  if(!user) {
    throw Object.assign(new Error('Credenciales inválidas'), { statusCode: 401});
  };
