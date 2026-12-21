@@ -9,6 +9,7 @@ import indexRouter from "./routes/index.js";
 import { errorHandler } from "./middleware/error-handler.js";
 import { auth } from './middleware/auth.js';
 import { createUser, login } from "./controllers/users.js"
+import { signinLimiter, signupLimiter } from './middleware/rateLimiter.js';
 
 const app = express();
 app.use(cors({ origin: "http://localhost:3000" }));
@@ -21,8 +22,8 @@ mongoose
  .catch((err) => console.error("Error de conexión", err));
 
 app.use(express.json());
-app.post("/signup", createUser);
-app.post("/signin", login);
+app.post("/signup", signupLimiter, createUser);
+app.post("/signin", signinLimiter, login);
 app.use(auth, indexRouter);
 app.use((req, res) => {
   res.status(404).json({ "message": "Recurso solicitado no encontrado" });
