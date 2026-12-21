@@ -56,7 +56,11 @@ export const login = async(req: Request, res: Response) => {
 
 export const getUsers = async (req: Request, res: Response) => {
   const users = await User.find({});
-  res.send(users);
+  const safeUsers = users.map((user) => ({
+    _id: user._id, name: user.name, about: user.about, avatar: user.avatar
+  })
+ );
+ res.send(safeUsers);
 };
 
 export const getCurrentUser = async (req: Request, res: Response) => {
@@ -64,7 +68,8 @@ export const getCurrentUser = async (req: Request, res: Response) => {
   if(!user) {
     throw Object.assign(new Error("No se encontró ningún usuario"), { statusCode: 404 });
   }
-  res.send(user);
+  const safeUser = { _id: user._id, email: user.email, name: user.name, about: user.about, avatar: user.avatar };
+  res.send(safeUser);
 }
 
 export const getUserById = async (req: Request, res: Response) => {
@@ -72,7 +77,8 @@ export const getUserById = async (req: Request, res: Response) => {
   if(!user) {
     throw Object.assign(new Error("No se encontró ningún usuario actual"), { statusCode: 404 });
   }
-  res.send(user);
+  const safeUser = { _id: user._id, name: user.name, about: user.about, avatar: user.avatar };
+  res.send(safeUser);
 };
 
 export const updateUserProfile = async (req: Request, res: Response) => {
@@ -80,7 +86,8 @@ export const updateUserProfile = async (req: Request, res: Response) => {
   if (!user) {
     throw Object.assign(new Error("No se encontró el usuario para actualizar"), { statusCode: 404 });
   }
-  res.send(user);
+  const safeUser = { _id: user._id, email: user.email, name: user.name, about: user.about, avatar: user.avatar };
+  res.send(safeUser);
 }
 
 export const updateUserAvatar = async (req: Request, res: Response) => {
@@ -88,6 +95,7 @@ export const updateUserAvatar = async (req: Request, res: Response) => {
     if (!user) {
     throw Object.assign(new Error("No se encontró el usuario para actualizar"), { statusCode: 404 });
   }
-  res.send(user);
+  const safeUser = { _id: user._id, email: user.email, name: user.name, about: user.about, avatar: user.avatar };
+  res.send(safeUser);
 };
 
