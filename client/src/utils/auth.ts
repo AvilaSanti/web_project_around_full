@@ -1,4 +1,4 @@
-const AUTH_URL = "http://localhost:3001";
+const AUTH_URL = import.meta.env.VITE_API_URL ?? "http://localhost:3001";
 
 type RegisterResponse = {
  email: string,
