@@ -1,6 +1,6 @@
 import mongoose from "mongoose";
 
-const avatarRegex = /^https?:\/\/(www\.)?[a-zA-Z0-9-]+(\.[a-zA-Z0-9-]+)+(\/[a-zA-Z0-9._~:/?%#[\]@!$&'()*+,;=]*)?#?$/;
+const avatarRegex = /^https?:\/\/(www\.)?[a-zA-Z0-9-]+(\.[a-zA-Z0-9-]+)+(\/[a-zA-Z0-9._~:/?%#[\]@!$&'()*+,;=-]*)?#?$/;
 
 const userSchema = new mongoose.Schema({
   name: {
