@@ -10,7 +10,7 @@ import ProtectedRoute from './components/ProtectedRoute/ProtectedRoute.tsx';
 import Login from './components/Login/Login.tsx';
 import Register from './components/Register/Register.tsx';
 import InfoTooltip from './components/InfoTooltip/InfoTooltip.tsx';
-import { login, register, getCurrentUser } from './utils/auth.ts';
+import { login, register } from './utils/auth.ts';
 
 function App() {
    const [currentUser, setCurrentUser] = useState<UserData | null>(null);
