@@ -71,7 +71,7 @@ function App() {
       setCurrentUser({...userInfo});
       setCards(initialCards);
       navigate("/");
-    } catch (err) {
+    } catch {
       setSubmitError("Uy, algo salió mal. Por favor, inténtalo de nuevo.");
       setIsInfoTooltipOpen(true);
       setIsSuccess(false);
@@ -84,7 +84,7 @@ function App() {
     setIsInfoTooltipOpen(true);
     setIsSuccess(true);
     navigate("/signin");
- } catch (err) {
+ } catch {
    setSubmitError("Uy, algo salió mal. Por favor, inténtalo de nuevo.");
    setIsInfoTooltipOpen(true);
    setIsSuccess(false);

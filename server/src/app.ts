@@ -21,7 +21,7 @@ app.use(cors({ origin: process.env.CLIENT_ORIGIN || 'http://localhost:5173' }));
 
 mongoose
  .connect(mongoUri, { maxPoolSize: 10 })
- .then(() => console.log("Conectado a MongoDB"))
+ .then(() => console.warn("Conectado a MongoDB"))
  .catch((err) => console.error("Error de conexión", err));
 
 app.use(express.json());
@@ -41,6 +41,6 @@ app.use((req, res) => {
 app.use(errorHandler);
 
 app.listen(PORT, () => {
-  console.log(`Servidor ejecutándose en el puerto ${PORT}`);
+  console.warn(`Servidor ejecutándose en el puerto ${PORT}`);
 });
 
