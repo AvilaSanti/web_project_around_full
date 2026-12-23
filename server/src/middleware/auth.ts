@@ -4,22 +4,14 @@ import jwt from 'jsonwebtoken';
 export const auth = (req: Request, res: Response, next: NextFunction) => {
   const authHeader = req.headers.authorization;
   if(!authHeader || !authHeader.startsWith('Bearer ')) {
-    res.status(401).json({
-      success: false,
-      data: null,
-      error: { message: 'Se requiere un token de autorización' },
-    });
+    res.status(401).json( { message: 'Se requiere un token de autorización' } );
     return;
   }
 
   try{
    const token = authHeader.split(' ')[1];
    if(!token) {
-    res.status(401).json({
-      success: false,
-      data: null,
-      error: { message: "Se requiere un token de autorización"}
-     });
+    res.status(401).json( { message: "Se requiere un token de autorización"} );
      return;
    }
 
@@ -29,10 +21,6 @@ export const auth = (req: Request, res: Response, next: NextFunction) => {
   req.user = decoded;
   next();
  } catch {
-  res.status(401).json({
-    success: false,
-    data: null,
-    error: { message: 'Token inválido o expirado' },
-  });
+  res.status(401).json( { message: 'Token inválido o expirado' } );
  }
 }
